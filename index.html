@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaSkill: свой отдел продаж</title>
+<meta name="description" content="Интерактивный отчёт: стоит ли переходить на собственный отдел продаж и какой штат нужен.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b2417'/%3E%3Cpath d='M10 23V9l12 14V9' fill='none' stroke='%23f7f0e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="NovaSkill: свой отдел продаж">
+<meta property="og:description" content="Переходить стоит, но поэтапно: 12 менеджеров, сильная вечерняя смена и подрядчик на дни запуска.">
+<meta property="og:url" content="https://denmarch20010702-blip.github.io/novaskill/">
+<meta property="og:image" content="https://denmarch20010702-blip.github.io/novaskill/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/base.css?v=0e53c8d6">
+<link rel="stylesheet" href="css/blocks.css?v=0e53c8d6">
+<link rel="stylesheet" href="css/fx.css?v=0e53c8d6">
+</head>
+<body>
+<canvas id="silk" aria-hidden="true"></canvas>
+
+<!-- Пиктограммы -->
+<svg hidden>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.2.8 3.5 2.900 3.500 5.600"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.5 3.500 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.700 2.200-4.800.3 1.600 1 2.400 1.800 2.800C10 9 10.200 5.500 12 3Z"/></symbol>
+  <symbol id="i-ratio" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.500h3l1.500 4.500-2 1.500a11 11 0 0 0 6 6l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4 5.700a2 2 0 0 1 2-2.200Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4.500 4v-4H4V5ZM8 9.500h8M8 12.500h5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6h16v14H4V6ZM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500V6L12 3ZM8.500 12l2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M9 15c0-6 3-10.500 10.500-11.500C18.500 11 14 14 8.500 14.500M9 15l-3-3c1-2.500 2.500-3.500 5-3.500M9 15l3 3c2.500-1 3.500-2.500 3.500-5M6 16c-1.500 1-2 2.500-2 4 1.500 0 3-.5 4-2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M5 9h14v10H5V9ZM12 9V5M2.500 13v3M21.500 13v3M9 13.500v1M15 13.500v1"/><circle cx="12" cy="4" r="1"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M4.500 21c0-4.500 3.200-7.500 7.500-7.500s7.500 3 7.500 7.500Z"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#start"><b>NovaSkill</b><span>Отчёт за июнь–август 2026</span></a>
+  <nav aria-label="Разделы отчёта">
+    <a href="#flow">Поток</a><a href="#time">Время</a><a href="#funnel">Воронка</a><a href="#team">Нагрузка</a><a href="#staff">Штат</a><a href="#decision">Решение</a>
+  </nav>
+  <button class="glass on-dark" type="button" data-open>Показать рекомендацию</button>
+  <i class="progress"></i>
+</header>
+
+<main>
+  <!-- 1. Решение -->
+  <section class="hero" id="start">
+    <div class="hero-text">
+      <h1>Переходить на свой отдел продаж стоит, но поэтапно</h1>
+      <p class="lead">Рабочих часов у подрядчика хватает, а первого ответа клиент обычно ждёт почти 9 часов. Большая часть контактов приходит вечером, поэтому нужна своя команда с сильной вечерней сменой.</p>
+      <div class="actions">
+        <button class="glass primary" type="button" data-open>Показать рекомендацию</button>
+        <a class="glass" href="#team">Проверить свой сценарий</a>
+      </div>
+    </div>
+    <figure class="stage">
+      <canvas role="img"></canvas>
+      <figcaption id="flowText"></figcaption>
+      <div class="switch" role="group" aria-label="Что показывают частицы">
+        <button type="button" data-shape="staff">Штат</button><button type="button" data-shape="growth">Рост</button><button type="button" data-shape="evening">Вечер</button><button type="button" data-shape="funnel">Воронка</button>
+      </div>
+      <p class="note">Одна частица – один контакт среднего дня августа, всего 176.</p>
+    </figure>
+    <ul class="facts">
+      <li class="card" data-tile data-peek="touch"><svg class="ico"><use href="#i-clock"/></svg><b><span data-count="8">8</span> ч <span data-count="40">40</span> мин</b><span>медиана первого касания</span></li>
+      <li class="card" data-tile data-peek="evening"><svg class="ico"><use href="#i-moon"/></svg><b><span data-count="64">64</span>%</b><span>контактов приходят с 18:30 до 22:30</span></li>
+      <li class="card" data-tile data-peek="growth"><svg class="ico"><use href="#i-users"/></svg><b><span data-count="91">91</span>%</b><span>рост потока с июня по август</span></li>
+    </ul>
+  </section>
+
+  <!-- 2. Динамика -->
+  <section id="flow">
+    <div class="head">
+      <div><h2>Поток вырос почти вдвое за два месяца</h2><p>Выберите месяц. Наведите на цифру или нажмите на неё, чтобы увидеть график.</p></div>
+      <div class="switch" id="period" role="group" aria-label="Период"></div>
+    </div>
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+    <div class="two">
+      <figure class="card" data-tile><figcaption>Новые тёплые контакты в день</figcaption><div class="bars" id="barsContacts"></div></figure>
+      <figure class="card" data-tile><figcaption>Горячие заявки в день</figcaption><div class="bars red" id="barsHot"></div></figure>
+    </div>
+    <div class="panel launch" data-tile>
+      <svg class="ico"><use href="#i-rocket"/></svg>
+      <p class="launch-title">В дни живого запуска, обычно 2 дня</p>
+      <p data-peek="launchAvg"><b data-count="420">420</b> контактов в среднем</p>
+      <p data-peek="launchPeak"><b data-count="690">690</b> контактов в пике</p>
+      <p data-peek="launchHot"><b data-count="86">86</b> горячих заявок в пике</p>
+    </div>
+  </section>
+
+  <!-- 3. Время -->
+  <section id="time">
+    <div class="head"><div><h2>Клиенты приходят вечером, а ответ получают слишком поздно</h2><p>Отдел работает 7 дней в неделю, но почти две трети контактов попадают в четыре вечерних часа.</p></div></div>
+    <div class="two wide-left">
+      <figure class="card clock" data-tile>
+        <figcaption>Когда клиент дождётся ответа</figcaption>
+        <svg id="dial" viewBox="8 8 384 384" role="slider" tabindex="0" aria-label="Время обращения клиента" aria-valuemin="0" aria-valuemax="24"></svg>
+        <div class="dial-out" id="dialOut"></div>
+        <p class="note">Крутите стрелку. Ожидание показано по медиане 8 ч 40 мин. Высота делений – средний темп вечером и в остальные часы.</p>
+      </figure>
+      <figure class="card" data-tile>
+        <figcaption>Как быстро клиент получает ответ</figcaption>
+        <ul class="speed">
+          <li data-peek="in15"><span>За 15 минут</span><b><span data-count="6">6</span>%</b><i class="pipe"><i class="liq g" style="--w:6%"></i></i></li>
+          <li data-peek="in3h"><span>За 3 рабочих часа</span><b><span data-count="34">34</span>%</b><i class="pipe"><i class="liq" style="--w:34%"></i></i></li>
+          <li data-peek="later"><span>Позже или без ответа</span><b><span data-count="66">66</span>%</b><i class="pipe"><i class="liq r" style="--w:66%"></i></i></li>
+        </ul>
+        <p class="note">66% – расчёт: 100% минус 34% ответов за 3 рабочих часа.</p>
+        <div class="bot" data-peek="bot"><svg class="ico"><use href="#i-bot"/></svg><p><b><span data-count="65">65</span>%</b> входящих сообщений сначала получают только автоматический ответ. Человек подключается позже или не подключается.</p></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Воронка -->
+  <section id="funnel">
+    <div class="head">
+      <div><h2>Горячая заявка доходит до полной оплаты в 6 раз чаще</h2><p>Поэтому горячие заявки должны получать ответ первыми.</p></div>
+      <div class="switch" id="funnelSwitch" role="group" aria-label="Тип воронки">
+        <button type="button" data-f="warm">Тёплые контакты</button><button type="button" data-f="hot">Горячие заявки</button>
+      </div>
+    </div>
+    <div class="card funnel" id="funnelBars" data-tile><svg id="funnelFlow" aria-hidden="true"></svg></div>
+    <p class="insight" id="funnelText" aria-live="polite"></p>
+  </section>
+
+  <!-- 5. Нагрузка и сценарий -->
+  <section id="team">
+    <div class="head"><div><h2>Сколько менеджеров поставить в смену</h2><p>Двигайте слайдер или нажимайте на менеджеров: нагрузка и статус пересчитаются сразу.</p></div>
+      <div class="switch" id="loadSwitch" role="group" aria-label="Поток">
+        <button type="button" data-l="august">Обычный день</button><button type="button" data-l="launch">Запуск</button><button type="button" data-l="peak">Пик запуска</button>
+      </div>
+    </div>
+    <div class="two wide-left">
+      <div class="panel sim" id="sim" data-tile>
+        <label for="managers">Менеджеров в смене</label>
+        <div class="stepper">
+          <button class="glass on-dark round" type="button" id="minus" aria-label="Убрать менеджера">−</button>
+          <output id="managersOut" for="managers">7</output>
+          <button class="glass on-dark round" type="button" id="plus" aria-label="Добавить менеджера">+</button>
+        </div>
+        <input type="range" id="managers" min="4" max="36" value="7" step="1">
+        <div class="people" id="people" aria-hidden="true"></div>
+        <div class="result" aria-live="polite">
+          <p class="load"><b id="load"></b><span>на одного менеджера</span></p>
+          <p class="status" id="status"></p>
+        </div>
+        <div class="gauge" aria-hidden="true"><i class="z-res"></i><i class="z-bal"></i><i class="z-def"></i><em id="pin"></em></div>
+        <div class="gauge-key"><span>Резерв<br>до 6,2 ч</span><span>Баланс<br>6,2–7 ч</span><span>Дефицит<br>больше 7 ч</span></div>
+        <p class="explain" id="explain"></p>
+      </div>
+      <div class="card now" data-tile>
+        <h3>Сейчас у подрядчика</h3>
+        <ul>
+          <li data-peek="outStaff"><svg class="ico"><use href="#i-users"/></svg><span>Менеджеров в штате</span><b data-count="12">12</b></li>
+          <li data-peek="outShift"><svg class="ico"><use href="#i-person"/></svg><span>В смене в среднем</span><b data-count="9.2" data-d="1">9,2</b></li>
+          <li data-peek="outCalls"><svg class="ico"><use href="#i-phone"/></svg><span>Попыток звонка на человека в день</span><b data-count="96">96</b></li>
+          <li data-peek="outMsgs"><svg class="ico"><use href="#i-chat"/></svg><span>Сообщений на человека в день</span><b data-count="118">118</b></li>
+          <li data-peek="outPhone"><svg class="ico"><use href="#i-clock"/></svg><span>Телефон с гудками, в день</span><b><span data-count="128">128</span> мин</b></li>
+          <li data-peek="outActive"><svg class="ico"><use href="#i-activity"/></svg><span>Зафиксированная активность, в день</span><b><span data-count="6.2" data-d="1">6,2</span> ч</b></li>
+        </ul>
+        <p class="insight">9,2 × 6,2 ч = <b>57 ч активности</b> при потребности 48 ч. Часов хватает, но ответ всё равно поздний. Вероятная причина в графике и порядке обработки.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Расчёт штата -->
+  <section id="staff">
+    <div class="head"><div><h2>Для графика 5/2 нужно 12 человек</h2><p>Расчёт идёт от часов работы к полному штату.</p></div></div>
+    <ol class="stairs">
+      <li class="card" data-tile data-peek="need"><svg class="ico"><use href="#i-clock"/></svg><h3>Расчётная потребность</h3><b><span data-count="7">7</span> <small>в смене</small></b><p>48 ч работы ÷ 7 ч на человека = 6,9</p></li>
+      <li class="card" data-tile data-peek="base"><svg class="ico"><use href="#i-calendar"/></svg><h3>Базовый штат 5/2</h3><b><span data-count="10">10</span> <small>человек</small></b><p>7 в смене × 7 дней ÷ 5 смен = 9,8</p></li>
+      <li class="card final" data-tile data-peek="full"><svg class="ico"><use href="#i-shield"/></svg><h3>Штат с резервом 20%</h3><b><span data-count="12">12</span> <small>человек</small></b><p>Учитывает отсутствия и вечерний пик</p></li>
+    </ol>
+    <div class="two">
+      <div class="card" data-tile>
+        <h3>Что закрывает каждый вариант</h3>
+        <table>
+          <thead><tr><th>Штат</th><th>Выходит в день</th><th>Хватает на день</th><th>Хватает на вечер</th></tr></thead>
+          <tbody id="cover"></tbody>
+        </table>
+        <p class="note">Для объёма дня нужно 6,9 человека, для вечернего пика 7,7.</p>
+      </div>
+      <div class="card" data-tile>
+        <h3>Откуда резерв 20%</h3>
+        <ul class="why">
+          <li data-peek="absence"><b>10,6%</b><span>смен выпадает. При 6 сменах в неделю у подрядчика выходило бы 10,3 человека в день, а выходит 9,2.</span></li>
+          <li data-peek="eveNeed"><b>7,7</b><span>человека нужно одновременно вечером: 64% от 48 ч приходятся на 4 часа.</span></li>
+          <li data-peek="cover12"><b>12</b><span>человек закрывают оба условия: 7,68 × 7 ÷ 5 ÷ 0,894 = 12,02.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Решение -->
+  <section class="decision" id="decision">
+    <h2>Как перейти без потери заявок</h2>
+    <p class="decision-lead">Выберите этап и посмотрите, кто ведёт заявки.</p>
+    <div class="plan">
+      <div class="steps" id="steps" role="group" aria-label="Этапы перехода">
+        <button type="button" data-step="0"><svg class="ico"><use href="#i-moon"/></svg><span><b>Начать с вечера</b><span>Первые свои менеджеры берут горячие заявки с 18:30 до 22:30. Подрядчик ведёт остальной поток.</span></span></button>
+        <button type="button" data-step="1"><svg class="ico"><use href="#i-users"/></svg><span><b>Довести штат до 12</b><span>Передавать обычный поток по мере найма. Следить за временем первого касания и долей ответов за 15 минут.</span></span></button>
+        <button type="button" data-step="2"><svg class="ico"><use href="#i-rocket"/></svg><span><b>Оставить подрядчика на запуски</b><span>При 420 контактах вечером нужны 19 человек: 8 своих и 11 от подрядчика. На пике в 690 контактов нужен 31, из них 23 от подрядчика. Сейчас у него в смене 9,2 менеджера, поэтому людей на запуск нужно зарезервировать заранее.</span></span></button>
+      </div>
+      <div class="route" id="route" aria-live="polite">
+        <div class="route-head"><span>Свои</span><span>Подрядчик</span></div>
+        <div class="lane"><span>Горячие заявки вечером</span><i></i><b></b></div>
+        <div class="lane"><span>Остальной обычный поток</span><i></i><b></b></div>
+        <div class="lane"><span>Дни запуска</span><i></i><b></b></div>
+      </div>
+    </div>
+    <div class="decision-end">
+      <p>Стоимости команд в данных нет. Перед наймом сравните расходы на 12 своих менеджеров и на договор с подрядчиком.</p>
+      <button class="glass on-dark" type="button" data-open>Показать рекомендацию</button>
+    </div>
+  </section>
+</main>
+
+<footer>Источники: CRM, телефония и платформа курса, июнь–август 2026 года.</footer>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <button class="glass round close" type="button" id="close" aria-label="Закрыть">×</button>
+  <p class="verdict">Рекомендация</p>
+  <h2 id="modalTitle">Да, создавать свой отдел из 12 менеджеров</h2>
+  <ul class="modal-list">
+    <li><svg class="ico"><use href="#i-clock"/></svg><p><b>Почему.</b> Медиана первого касания 8 ч 40 мин, за 15 минут ответ получают только 6% клиентов. При этом 64% контактов приходят вечером.</p></li>
+    <li><svg class="ico"><use href="#i-users"/></svg><p><b>Кто нужен.</b> 10 человек базового штата и 2 в резерве, график 5/2, усиленная вечерняя смена.</p></li>
+    <li><svg class="ico"><use href="#i-rocket"/></svg><p><b>Как.</b> Начать с вечера и горячих заявок, затем передать весь обычный поток. Подрядчика оставить на дни запуска: на обычный нужно 11 его менеджеров в смене, на пик – 23.</p></li>
+    <li><svg class="ico"><use href="#i-shield"/></svg><p><b>Что проверить.</b> Сам переход не ускорит ответы без нового графика. Стоимость команд нужно сравнить отдельно.</p></li>
+  </ul>
+  <div class="actions">
+    <a class="glass primary" href="#staff" id="toStaff">Посмотреть расчёт</a>
+    <button class="glass" type="button" id="copy">Скопировать вывод</button>
+  </div>
+</dialog>
+
+<script src="js/data.js?v=0e53c8d6"></script>
+<script src="js/calc.js?v=0e53c8d6"></script>
+<script src="js/fx/silk.js?v=0e53c8d6"></script>
+<script src="js/fx/motion.js?v=0e53c8d6"></script>
+<script src="js/peeks.js?v=0e53c8d6"></script>
+<script src="js/flow.js?v=0e53c8d6"></script>
+<script src="js/dial.js?v=0e53c8d6"></script>
+<script src="js/app.js?v=0e53c8d6"></script>
+<script src="js/fx/peek.js?v=0e53c8d6"></script>
+</body>
+</html>

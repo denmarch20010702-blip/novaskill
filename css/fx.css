@@ -1,0 +1,68 @@
+/* Эффекты: шёлк, плитки, всплывающие графики */
+#silk { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
+#silk.ready { opacity: 1; }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #8f959d, #fff 40%, #b4b9c0 70%, #fff); transform: scaleX(0); transform-origin: 0 0; }
+
+/* Плитка: наклон, отталкивание и блик под курсором */
+[data-tile] { transform: perspective(1000px) translate3d(var(--tx, 0), var(--ty, 0), 0) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)); }
+[data-tile]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #ffffff80, #ffffff1f 45%, transparent 70%); }
+.panel[data-tile]::after, .final[data-tile]::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), #ffffff38, transparent 70%); }
+[data-tile].lit::after { opacity: 1; }
+[data-tile].lit { z-index: 2; }
+[data-tile] > .ico { transition: transform .3s; transform: translate(calc(var(--ry, 0deg) / 1deg * 1px), 0); }
+.lit > .ico, li:hover > .ico, .steps button:hover .ico { stroke-dasharray: 64; animation: ink .9s ease-out; }
+@keyframes ink { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+
+/* Ячейка с графиком */
+[data-peek] { cursor: pointer; transition: background .25s, box-shadow .25s; }
+:is(.speed li, .bot, .now li, .step, .why li, #cover tr, .launch p, .bars button).peeking { background: #ffffff59; }
+.launch p[data-peek] { padding: 10px 14px; margin: -10px -14px; border-radius: 16px; }
+.launch p.peeking { background: #ffffff21; }
+.why li { padding-inline: 10px; margin-inline: -10px; border-radius: 12px; }
+
+.peek { position: fixed; left: 0; top: 0; z-index: 30; width: 272px; padding: 18px; border-radius: 22px; pointer-events: none; opacity: 0; visibility: hidden; scale: .86; color: var(--ink);
+  background: linear-gradient(140deg, #fffaf2d1, #fff6e99e); -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7);
+  box-shadow: inset 0 0 0 1.5px #ffffffd9, inset 0 0 24px #ffffff80, 0 0 0 1px #9aa0a866, 0 26px 56px -10px #3b241773; transition: opacity .2s, scale .35s cubic-bezier(.2, .9, .3, 1.4), visibility .2s; }
+.peek.on { opacity: 1; visibility: visible; scale: 1; }
+.p-title { font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
+.p-note { margin-top: 12px; font-size: 14px; line-height: 1.4; color: #4a3526; }
+.p-cols { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; align-items: end; text-align: center; font-size: 13px; }
+.p-cols b { font-size: 16px; }
+.p-cols i { display: block; width: 34px; height: var(--h); margin: 4px auto 6px; border-radius: 9px; background: linear-gradient(90deg, #ffffff73, transparent 45%, #0000001f), #c2a07d; transform-origin: 0 100%; animation: up .6s calc(var(--i) * 80ms) backwards cubic-bezier(.2, .9, .3, 1.3); }
+.p-cols .on i { background-color: var(--brown-2); }
+.p-cols.warm i { background-color: #efc28c; } .p-cols.warm .on i { background-color: var(--orange); }
+.p-cols.hot i { background-color: #dda097; } .p-cols.hot .on i { background-color: var(--red); }
+.p-cols .on span { font-weight: 800; }
+@keyframes up { from { transform: scaleY(0); } }
+.p-bars div { --c: var(--brown-3); display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 14px; line-height: 1.3; }
+.p-bars div + div { margin-top: 10px; }
+.p-bars b { font-size: 15px; }
+.p-bars i { grid-column: 1 / -1; height: 11px; width: var(--w); border-radius: 6px; background: linear-gradient(#ffffff80, transparent 50%), var(--c); transform-origin: 0 0; animation: right .6s calc(var(--i) * 80ms) backwards cubic-bezier(.2, .8, .2, 1); }
+.p-bars .warm { --c: var(--orange); }
+.p-bars.scale i, .p-bars.scale div::before { grid-area: 2 / 1 / 3 / -1; }
+.p-bars.scale div::before { content: ""; height: 11px; border-radius: 6px; background: #3b24171f; }
+.p-bars .good { --c: var(--green); } .p-bars .bad { --c: var(--red); } .p-bars .blue { --c: var(--blue); } .p-bars .dim { --c: #bda58c; }
+@keyframes right { from { transform: scaleX(0); } }
+.p-ring { position: relative; width: 116px; margin: auto; }
+.p-ring svg { display: block; transform: rotate(-90deg); }
+.p-ring circle { fill: none; stroke: #3b24171f; stroke-width: 11; }
+.p-ring .v { stroke: var(--blue); stroke-linecap: round; stroke-dasharray: var(--v) 100; animation: ring .8s cubic-bezier(.2, .8, .2, 1); }
+@keyframes ring { from { stroke-dasharray: 0 100; } }
+.p-ring b { position: absolute; inset: 0; display: grid; place-content: center; font-size: 26px; }
+.p-dots { --c: var(--brown-3); display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
+.p-dots.good { --c: var(--green); } .p-dots.bad { --c: var(--red); }
+.p-dots i { aspect-ratio: 1; border-radius: 50%; background: #3b241724; }
+.p-dots .on { background: radial-gradient(at 35% 30%, #fffc, transparent 55%), var(--c); animation: dot .3s calc(var(--i) * 6ms) backwards; }
+@keyframes dot { from { transform: scale(0); } }
+
+/* Волна на стекле */
+.wave { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; pointer-events: none; background: radial-gradient(#fff0 40%, #ffffffb3 60%, #fff0 72%); animation: wave .7s ease-out forwards; }
+@keyframes wave { to { transform: scale(18); opacity: 0; } }
+
+/* Появление при прокрутке */
+.wait { opacity: 0; translate: 0 34px; }
+.wait.in { opacity: 1; translate: 0 0; transition: opacity .8s, translate .9s cubic-bezier(.2, .8, .2, 1); }
+.wait .fill { height: 0; } .wait.in .fill { height: var(--h); }
+.wait .liq { width: 0; } .wait.in .liq { width: var(--w); }
+
+@media print { .wait { opacity: 1; translate: none; } #silk { display: none; } }
