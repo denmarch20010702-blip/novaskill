@@ -121,7 +121,8 @@
       const dx = d.x - tip.x, dy = d.y - tip.y, q = Math.hypot(dx, dy) || 1;
       if (q < reach) { const f = (1 - q / reach) * 3.2; ax += dx / q * f; ay += dy / q * f; }
       d.vx = (d.vx + ax) * .84; d.vy = (d.vy + ay) * .84; d.x += d.vx; d.y += d.vy;
-      rest += Math.abs(d.vx) + Math.abs(d.vy);
+      // Силы учитываем тоже: в крайней точке колебания скорость нулевая, но частица ещё не на месте
+      rest += Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(ax) + Math.abs(ay);
     });
     draw();
     raf = rest > .5 && seen ? requestAnimationFrame(loop) : 0;
@@ -146,11 +147,20 @@
   buttons.forEach(b => b.addEventListener('click', () => setShape(b.dataset.shape)));
   const at = e => { const r = canvas.getBoundingClientRect(); tip.x = e.clientX - r.left; tip.y = e.clientY - r.top; wake(); };
   const away = () => { tip.x = tip.y = -999; wake(); };
-  canvas.addEventListener('pointermove', at, { passive: true });
+  // Палец раздвигает частицы, только когда ведёт по ним: касание на месте ничего не меняет
+  let from = null;
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') {
+      if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 10) return;
+      from = null;
+    }
+    at(e);
+  }, { passive: true });
   ['pointerleave', 'pointercancel'].forEach(t => canvas.addEventListener(t, away));
   canvas.addEventListener('pointerup', e => { if (e.pointerType === 'touch') away(); });
-  /* Нажатие: ударная волна */
+  /* Нажатие мышью: ударная волна */
   canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') { from = { x: e.clientX, y: e.clientY }; return; }
     if (calm) return;
     at(e);
     dots.forEach(d => { const dx = d.x - tip.x, dy = d.y - tip.y, q = Math.hypot(dx, dy) || 1, f = clamp(3200 / (q + 60), 0, 34); d.vx += dx / q * f; d.vy += dy / q * f; });

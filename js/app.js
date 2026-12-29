@@ -153,6 +153,7 @@
   const who = { own: 'Свои', out: 'Подрядчик', both: 'Вместе' };
   const setStep = n => {
     $$('[data-step]').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    $('#stepText').textContent = $$('[data-step]')[n].querySelector('span span').textContent;
     $$('.lane').forEach((lane, i) => { lane.dataset.who = PLAN[n][i]; lane.querySelector('b').textContent = who[PLAN[n][i]]; });
   };
   $$('[data-step]').forEach((b, i) => b.addEventListener('click', () => setStep(i)));
