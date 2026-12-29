@@ -21,7 +21,7 @@ figcaption { font-weight: 700; font-size: 18px; margin-bottom: 18px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; padding-top: clamp(24px, 3vw, 44px); }
 .hero .lead { margin-top: 20px; }
 .stage { text-align: center; }
-.stage canvas { display: block; width: 100%; height: clamp(330px, 47vh, 460px); touch-action: pan-y; cursor: pointer; }
+.stage canvas { display: block; width: 100%; height: clamp(330px, 47vh, 460px); touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .stage figcaption { max-width: 46ch; margin: 4px auto 14px; min-height: 2.7em; font-size: 17px; line-height: 1.35; }
 .stage .switch { max-width: 460px; margin-inline: auto; }
 .stage .note { margin-top: 10px; }

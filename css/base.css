@@ -24,7 +24,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-html { background: #f3e8d6 linear-gradient(160deg, #f7efe1, #e8d6bd 45%, #dfe1e4 75%, #f3e8d6) fixed; scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { background: #f3e8d6 linear-gradient(160deg, #f7efe1, #e8d6bd 45%, #dfe1e4 75%, #f3e8d6) fixed; scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0;
   color: var(--ink);
